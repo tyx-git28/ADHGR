@@ -1,0 +1,2012 @@
+
+
+===== PAGE 1 =====
+ADHGR: An optimized adaptive disintegration strategy targeting 
+heterogeneous UAV swarms based on graph reinforcement learning
+Yong Wang
+a , b
+, Jiawei Cui
+a , b
+, Changhai Zhai
+a , b , *
+a
+Key Lab of Structures Dynamic Behavior and Control of the Ministry of Education, Harbin Institute of Technology, Harbin 150094, China
+b
+Key Lab of Smart Prevention and Mitigation of Civil Engineering Disaster of the Ministry of Industry and Information Technology, Harbin Institute of Technology, Harbin 
+150094, China
+ARTICLE INFO
+Keywords:
+UAV swarms
+Heterogeneous network
+Resilience
+Graph reinforcement learning (GRL)
+Disintegration strategy
+ABSTRACT
+With the rapid development of unmanned aerial vehicle (UAV) networks, especially in multi-layered and het -
+erogeneous network architectures, it has become increasingly important to ensure that enemy UAV swarms 
+rapidly disintegrate and lose the ability to execute missions under deliberate attacks. Although preliminary 
+studies have been conducted on UAV disintegration strategies, these studies still have non-negligible limitations, 
+such as network homogeneity, irrational self-organization models, and insufficiently intelligent decision-making 
+models. Thus, this work refines the topological model of heterogeneous UAV swarms by considering the 
+communication constraints and dynamic connection strengths of neighbors when modeling the self-organized 
+and self-adaptive manner. Moreover, using penetration theory, this work proposes indicators for evaluating 
+resilience of heterogeneous UAV swarms during disintegration. In addition, an optimized ADHGR approach 
+( A daptive D isintegration strategy targeting H eterogeneous UAV swarms based on G raph R einforcement 
+learning) is proposed to efficiently preprocess the heterogeneous graph features and adaptively discover the 
+optimal node removal sequence for network disintegration. Finally, simulation results demonstrate that the 
+proposed model shows superior effectiveness and generalization ability in reducing resilience of heterogeneous 
+UAV swarms compared to conventional targeted disintegration strategies. This model provides a quantitative 
+reference for adaptive disintegration decision-making targeting UAV swarms and supports the development of 
+UAV-swarm related work.
+1. Introduction
+Inspired by the large-scale collective behaviors observed in swarms 
+of bees, schools of fish and flocks of birds, UAV swarm has emerged as a 
+novel combat mode [ 1 , 2 ]. It consists of multiple UAVs that collaborate 
+in a self-organized and self-adaptive manner, using inter-drone 
+communication networks to achieve coordinated reconnaissance, 
+decision-making and strike capabilities [ 3 ]. Driven by advancements in 
+intelligent technologies and evolving confrontation paradigms, 
+achieving rapid disruption of enemy UAV swarms in modern military 
+confrontations is critical to grasp the battlefield initiative. Therefore, the 
+development of a fast and effective disintegration strategy targeting 
+UAV swarms is an urgent problem.
+Understanding the modeling of UAV swarm networks is a prerequi -
+site for formulating an effective disintegration strategy. The heteroge -
+neity of UAV swarms is a crucial feature on the battlefield. Specifically, 
+the UAV swarm system can be modeled as a heterogeneous network, 
+consisting of nodes responsible for missions such as reconnaissance, 
+decision-making, and attack [ 4 , 5 ], where mission intelligence is trans -
+mitted among the functional nodes. The heterogeneity of UAV swarms 
+necessitates an in-depth examination of the relationships among 
+different functional nodes. To enable adaptive reconfiguration, it is 
+essential to consider the priorities and constraints of communication 
+capabilities, which are crucial in real-world military confrontations. The 
+emergence of network-centric warfare [ 6 ] and mosaic warfare [ 7 ] has 
+intensified the interdependence among military systems, underscoring 
+the necessity for dynamic communication and reconfiguration mecha -
+nisms within heterogeneous UAV swarms to enhance operational resil -
+ience and survivability. Therefore, integrating this heterogeneity into 
+the self-organizing and self-adaptive manner of UAV swarms presents a 
+significant challenge.
+The disintegration of UAV swarms is directly related to their ability 
+* Corresponding author at: School of Civil Engineering, Harbin Institute of Technology, 73 Huanghe Road, Nangang District, Harbin 150090, China.
+E-mail address: zch-hit@hit.edu.cn (C. Zhai). 
+Contents lists available at ScienceDirect
+Reliability Engineering and System Safety
+journal homepage: www.else vier.com/loc ate/ress
+https://doi.org/10.1016/j.ress.2025.111453
+Received 26 February 2025; Received in revised form 9 July 2025; Accepted 11 July 2025  
+Reliability Engineering and System Safety 265 (2026) 111453 
+Available online 21 July 2025 
+0951-8320/© 2025 Elsevier Ltd. All rights are reserved, including those for text and data mining, AI training, and similar technologies. 
+
+===== PAGE 2 =====
+to execute missions. Under hostile attacks, such as malware attacks, 
+man-in-the-middle attacks, and Denial-of-service attacks [ 8 , 9 ], 
+communication between UAVs could be disrupted [ 10 ], introducing 
+security vulnerabilities and potentially culminating in mission failure. 
+Therefore, there is a critical need to establish mission-oriented resilience 
+evaluation frameworks that can accurately assess the swarm ’ s ability to 
+maintain essential functions during progressive disintegration.
+From an attacker ’ s perspective, identifying and removing globally 
+critical nodes can significantly undermine the mission execution capa -
+bility of UAV swarms. Consequently, exploring optimal network disin -
+tegration strategies has become an essential research focus [ 11 , 12 ]. In 
+prioritizing network disintegration, it is essential to minimize the 
+number of node removals while achieving the maximum disruption ef -
+fect, thus impairing the enemy UAVs ’ operational capabilities on the 
+battlefield.
+Consequently, three core problems arise: 
+(1) Adaptive heterogeneous swarm modelling: a self-organizing to -
+pology is required that explicitly considers the priorities and 
+constraints of communication capabilities among UAVs.
+(2) Mission-oriented resilience metrics: quantitative indicators are 
+needed to assess the swarm ’ s task-execution capability during 
+disintegration process.
+(3) Adaptive disintegration strategy: An adaptive optimal disinte -
+gration strategy targeting heterogeneous UAV swarms needs to 
+be developed to achieve rapid strikes.
+To address the challenges mentioned above, this research enhances 
+the self-organizing and self-adaptive manner of heterogeneous UAV 
+swarms by considering communication constraints and dynamic 
+connection strengths. Two mission-oriented resilience metrics based on 
+percolation theory are introduced for heterogeneous UAV swarms. 
+Additionally, an adaptive disintegration strategy framework targeting 
+heterogeneous UAV swarms based on GRL (ADHGR) is proposed. Fig. 1
+summarises this research roadmap.
+Building on the three problems and the roadmap in Fig. 1 , the 
+remainder of this paper is organized as follows. Related works are 
+reviewed in Section 2 . In Section 3 , an improved self-organizing model 
+for heterogeneous UAV swarms considering communication limits is 
+developed, and mission-oriented resilience evaluation metrics are 
+introduced based on the swarm characteristics and penetration theory. 
+Section 4 presents the proposed ADHGR disintegration strategy target -
+ing heterogeneous UAV swarms. Section 5 compares and analyzes the 
+results through simulation experiments for validation. Finally, Section 6
+summarizes the work.
+2. Related works
+2.1. Heterogeneous UAV swarm modeling
+Extensive research has already focused on the stability of complex 
+systems [ 8 ]. In fact, UAV swarms can be mapped to complex network 
+topologies, where nodes represent UAVs and edges denote the commu -
+nication links between them [ 13 ]. As a mission-oriented complex sys -
+tem, several studies have focused on developing a UAV swarm topology 
+model with a self-organizing and self-adaptive manner [ 14 ] to ensure 
+mission execution despite deliberate attacks. Bai et al. [ 15 ] developed a 
+fully connected initial UAV swarm generation model, swarm damage 
+model, and swarm recovery model for a UAV swarm, and these models 
+are widely used [ 16 ]. Xu et al. [ 9 ] proposed a swarm model with a 
+dual-adaptive feedback mechanism to prevent swarm-splitting and 
+enhance coordination and target-reaching ability. However, most of the 
+self-organizing and self-adaptive manner of UAV swarms in existing 
+studies consider only the effects of distance and connectivity. Currently, 
+UAV swarms are designed to exchange information through wireless 
+communications [ 17 ]. This simplified mechanism may underestimate 
+the complexity of heterogeneity UAV swarms and fail to adequately 
+consider the priorities and constraints of communication capabilities, 
+thereby not accurately reflecting the actual process of reconfiguration in 
+heterogeneous UAV swarms under attacks.
+Fig. 1. Schematic representation of research flowchart.
+Y. Wang et al.                                                                                                                                                                                                                                   Reliability Engineering and System Safety 265 (2026) 111453 
+2 
+
+===== PAGE 3 =====
+2.2. Mission-oriented resilience metrics
+The resilience assessment of UAV swarms has garnered significant 
+attention in recent research. Several studies have proposed reliable 
+resilience metrics to assess the UAV swarm ’ s ability to maintain mission 
+execution under attacks. Tran [ 18 ] developed an information exchange 
+model for combat networks that quantifies the system ’ s resilience by 
+measuring the variation in the total information received at each 
+moment. Li et al. [ 19 ] proposed the UAV swarm baseline performance 
+metrics and baseline-resilience metrics for missions based on the 
+baseline-resilience model. Xu et al. [ 20 ] developed a reliability metric to 
+quantify the capability of key nodes in delivering command and control 
+information to peripheral nodes. Kong et al. [ 3 ] proposed resilience 
+evaluation metrics for UAV swarms, focusing on structural topology, 
+flow connectivity, and mission effectiveness. Feng et al. [ 21 ] introduced 
+a resilience metric that evaluates system resilience based on the 
+coverage area and reconfiguration time. Despite the studies above of -
+fering valuable insights into UAV swarm resilience, these metrics remain 
+suboptimal. They fail to adequately capture the complexity of mission 
+scenarios in heterogeneous networks, where the UAV swarm functions 
+as a self-organizing and self-adaptive system.
+2.3. Disintegration strategies
+Numerous studies have explored network vulnerability by removing 
+nodes or edges, proposing disintegration strategies based on centrality 
+measures that rank and remove nodes accordingly [ 22 , 23 ]. Although 
+these strategies effectively identify critical nodes in a network, they 
+primarily rely on fixed structural attributes, lacking the flexibility to 
+adjust adaptively to specific mission requirements. This is particularly 
+evident in multi-layer heterogeneous networks, where centrality-based 
+methods often fail to adequately address the vulnerable nodes that 
+require attention in mission-driven scenarios. Graph neural networks 
+(GNNs) are a recently developed deep learning framework, widely uti -
+lized for analyzing data related to complex network systems. By repre -
+senting the structural and topological information of a system as graph 
+embeddings, GNNs effectively capture intricate cascading relationships 
+within the system [ 24 ]. Moreover, GNNs have demonstrated robustness 
+to topological changes, making them a powerful tool for attack detection 
+in complex networks [ 25 – 27 ]. For a comprehensive understanding of 
+GNN applications, readers may refer to the survey in [ 28 ], which dis -
+cusses advanced models and practical implementations. Reinforcement 
+learning has proven to be highly effective in optimizing decision-making 
+in dynamic environments, enabling agents to learn optimal strategies 
+through continuous interaction with the environment and reward 
+feedback. In the field of UAV swarm networks, reinforcement learning 
+has been successfully applied to improve path planning, navigation, and 
+coordination in large-scale, three-dimensional environments [ 29 – 34 ]. 
+Additionally, the integration of reinforcement learning with GNN (GRL) 
+combines graph embeddings with iterative strategy optimization, 
+effectively addressing the challenges faced by complex network systems 
+in dynamic environments and enhancing their adaptability and 
+decision-making performance [ 35 ]. While GRL has gained popularity for 
+adaptive and intelligent solutions in various complex network applica -
+tions [ 36 , 37 ], its utilization in the disintegration strategies of hetero -
+geneous UAV swarms remains underdeveloped. Moreover, existing 
+disintegration strategies are typically updated based on the real-time 
+state of the swarm, which leads to an over-reliance on local informa -
+tion, increasing the likelihood of converging to local optima and devi -
+ating from globally optimal decisions.
+3. Modeling of heterogeneous UAV swarms and mission- 
+oriented resilience metric
+3.1. Heterogeneous network topology
+UAV swarms have proven highly effective in integrated 
+reconnaissance-decision-strike missions due to their adaptability and 
+efficiency. Upon reaching a pre-planned location, UAV swarm dis -
+pensers release the swarm, which then penetrates deeper into the area of 
+confrontation to carry out combat missions. As explored in recent 
+studies on UAV swarm system modeling [ 5 , 38 ], a complex UAV swarm 
+system is structured as a heterogeneous network comprising a commu -
+nication layer, structural layer, and mission layer, as shown in Fig. 2 (a). 
+According to modern combat cycle theory [ 4 ], the communication layer, 
+which handles early battlefield intelligence, reconnaissance, and sur -
+veillance, requires high situational awareness to ensure effective 
+coverage. The structural layer processes the data from the communica -
+tion layer, formulates operational plans and strategies, and executes 
+battlefield command and control. The mission layer, guided by the 
+structural layer ’ s instructions, carries out specific fire strike tasks. By 
+integrating these components, the "Communication (C)" → "Structure 
+(S)" → "Task (T)" mission chain can be bridged [ 39 ]. Moreover, there are 
+collaborative connections and mission interactions among nodes of the 
+same type, such as information sharing among communication nodes, 
+mission redistribution among structure nodes, and joint strikes among 
+task nodes. The flow directions in the mission chain within the hetero -
+geneous UAV swarms include C → C, C → S, S → S, S → T, and T → T. Thus, 
+the mission chain can be represented by four types of meta-paths 
+reflecting actual mission flow, as shown in Fig. 2 (b).
+A heterogeneous UAV swarm can be represented as a heterogeneous 
+graph G = ( V , E ) , where V = { v
+i
+| i = 1 , 2 , … , N } represents the set of 
+UAVs, E =
+{
+e
+ij
+| i , j ∈ { 1 , 2 , … , N } ; i ∕= j
+}
+denotes the set of communica -
+tion links among them. The numbers of UAVs are represented by N . The 
+heterogeneous graph involves multiple types of nodes and edges. Spe -
+cifically, V = V
+C
+∪ V
+S
+∪ V
+T 
+denotes the set of three node types, and E =
+E
+C → C
+∪ E
+C → S
+∪ E
+S → S
+∪ E
+S → T
+∪ E
+T → T 
+represents the set of five edge types 
+connecting the nodes. It is worth noting that the heterogeneous topology 
+of the UAV swarm is assumed to be ideally known through adversarial 
+perception techniques. While incomplete information may introduce 
+noise and reduce the algorithm ’ s usability, this falls outside the scope of 
+the study.
+3.2. Improved self-organizing model considering communication limits
+3.2.1. Communication limits among UAVs
+The UAV swarm exhibits characteristics of self-organization and self- 
+adaptation. Efficient communication is critical for UAV swarm net -
+works, where the channel capacity ( Cap ) reflects the maximum 
+achievable information transmission rate over a communication link. 
+The Cap of these links are influenced by factors such as the distance 
+between nodes, communication radius, fading, available channel 
+bandwidth, and so on [ 40 ]. The Shannon-Hartley (SH) [ 41 ] theorem 
+states that Cap is influenced by noise and bandwidth. For a communi -
+cation link between v
+i 
+and v
+j
+, Cap
+i → j 
+is given by: 
+Cap
+i → j
+= B ⋅ log
+2
+ 
+1 + SNR
+i → j
+)
+(1) 
+where B represents the bandwidth of the channel; and SNR refers to the 
+signal-to-noise ratio, defined as the ratio of the received signal power to 
+the noise power [ 42 ], as shown in Eq. (2) : 
+SNR
+i → j
+=
+P
+0
+⋅ d
+  α
+i → j
+N
+0
+(2) 
+where P
+0 
+represents the transmission power (assumed identical for all 
+UAVs [ 43 ]); α represents the path loss exponent; N
+0 
+is the noise power 
+Y. Wang et al.                                                                                                                                                                                                                                   Reliability Engineering and System Safety 265 (2026) 111453 
+3 
+
+===== PAGE 4 =====
+density; d
+i → j 
+denotes the Euclidian distance between v
+i 
+and v
+j
+, and can be 
+calculated as Eq. (3) . 
+d
+i → j
+=
+̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅ ̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅ ̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅ ̅
+ 
+x
+j
+  x
+i
+)
+2
++
+(
+y
+j
+  y
+i
+)
+2
++
+ 
+z
+j
+  z
+i
+)
+2
+√
+(3) 
+where 
+ 
+x
+i
+, y
+i
+, z
+i
+)
+and 
+(
+x
+j
+, y
+j
+, z
+j
+)
+represent the Cartesian coordinates of v
+i 
+and v
+j
+, respectively.
+Heterogeneous networks comprise bidirectional intra-layer connec -
+tions among nodes within the same layer, in addition to directed inter- 
+layer connections between nodes across different layers [ 44 ]. It is 
+known that the communication links of the nodes are subject to the 
+communication limits. UAVs are allowed to connect only with neighbors 
+whose channel capacity exceeds the threshold required for their 
+respective missions. On the contrary, if the channel capability is below 
+this threshold, a potential connection between two UAVs cannot be 
+established. For intra-layer connections, the thresholds of the corre -
+sponding layer must be met. It is worth noting that the threshold for 
+inter-layer connections is determined by the channel capacity threshold 
+( Cap
+thresh
+) of the source layer in the hierarchy, reflecting the direction -
+ality of inter-layer connections. Thus, inter-layer connections require the 
+source layer ’ s channel capacity to be fulfilled for information exchange. 
+Fig. 3 presents a schematic diagram illustrating the connectivity 
+Fig. 2. Schematic diagram of a heterogeneous UAV network and four meta-paths.
+Fig. 3. Schematic of UAV communication limits.
+Y. Wang et al.                                                                                                                                                                                                                                   Reliability Engineering and System Safety 265 (2026) 111453 
+4 
+
+===== PAGE 5 =====
+constraints in a heterogeneous UAV network considering communica -
+tion limits. As indicated in Fig. 3 (a), a potential connection is established 
+when Cap
+i → j
+≥ Cap
+l
+thresh
+, and no connection is formed if Cap
+i → j 
+< Cap
+l
+thresh
+. Similarly, for inter-layer connections, a potential connection 
+is established when Cap
+i → j
+≥ Cap
+l
+s ource
+thresh
+, and no potential connection is 
+formed when Cap
+i → j
+< Cap
+l
+source
+thresh
+, as shown in Fig. 3 (b).
+3.2.2. Connectivity constraints and prioritization
+Inspired by the interaction rules of starling flocks, point-to-point 
+communication between all individuals in a large-scale UAV system is 
+infeasible, where individuals interact only with their nearest 6 – 7 
+neighbors. Consequently, constraints and prioritization rules are first 
+imposed on the connectivity of UAVs to maintain robustness and bal -
+ance. The attenuation of signal strength and the capacity requirements, 
+as detailed in Section 3.2.1 , are carefully considered due to the impact of 
+bandwidth and transmission distance. This implies that a potential 
+communication connection is only established when the Cap
+thresh 
+is met, 
+as shown by the dashed circle around v
+1 
+in Fig. 4 , where the circle ’ s 
+radius corresponds to the Cap
+thresh
+. Subsequently, from these potential 
+connections, the k UAVs with the highest connection probabilities are 
+selected to establish direct communication links with v
+1
+, as illustrated 
+by the solid lines in Fig. 4 .
+The connection probability P
+i → j
+ʹ for communication link is computed 
+as: 
+P
+i → j
+ʹ =
+⎧
+⎪
+⎪
+⎪
+⎨
+⎪
+⎪
+⎪
+⎩
+β
+k
+j
+ʹ
+∑
+N t
+j = 1
+k
+j
++ ( 1   β )
+F
+(
+Cap
+i → j
+ʹ
+)
+∑
+N t
+j = 1
+F
+(
+Cap
+i → j
+) , if Cap
+i → j
+ʹ ≥ Cap
+thresh
+0 , otherwise
+(4) 
+where k
+j
+ʹ represents the degree of node v
+j
+ʹ ; N
+t 
+is the total number of 
+nodes in the network where Cap
+i → j
+ʹ ≥ Cap
+thresh
+. F
+(
+Cap
+i → j
+ʹ
+)
+implies 
+channel capacity function; β is the weighting factor balancing connec -
+tivity and channel capacity function. By integrating node connectivity 
+and channel capacity into the connection rules, the varying connectivity 
+potentials of heterogeneous UAV swarms are effectively quantified. 
+Inspired by the research [ 23 ], F
+(
+Cap
+i → j
+)
+is defined as logistic-based 
+channel capacity function and given as follows: 
+F
+(
+Cap
+i → j
+)
+=
+1
+1 + e
+( Cap
+i → j
+  s × Cap
+threth ) × γ
+(5) 
+where γ controls the steepness of the function; s adjusts the sensitivity to 
+Cap
+thresh
+.
+The initial intra-layer connections within each layer E ∈
+{
+E
+C → C
+, E
+S → S
+,
+E
+T → T
+}
+are established through the constraints and prioritization rules 
+above. In detail, intra-layer potential connections are established by 
+evaluating channel capacity. UAVs then iteratively form direct connec -
+tions, prioritizing higher P
+i → j
+, until all nodes within the same layer have 
+satisfied the connection limit k
+intra
+max
+. The initial inter-layer connections 
+between adjacent layers E ∈
+{
+E
+C → S
+, E
+S → T
+}
+follow a similar process, 
+adhering to inter-layer constraints and prioritization rules. Specifically, 
+when a node v
+i 
+seeks to establish a potential connection with a node v
+j
+, 
+the Cap
+thresh 
+is determined by the source layer. Among all potential 
+nodes, connections are formed iteratively based on descending P
+i → j 
+until 
+the maximum cross-layer connections k
+inter
+max 
+for all nodes are reached. By 
+enforcing connectivity constraints and prioritization rules, the risk of 
+network bottlenecks is minimized, guaranteeing efficient and scalable 
+interconnection of heterogeneous UAV swarms within and across layers.
+3.2.3. Adaptive reconfiguration mechanism
+Under external environmental disturbances, such as physical attacks, 
+enemy UAV swarms are not only capable of resisting interference but 
+also rapidly restoring network connectivity through adaptive reconfi -
+guration. A superior disintegration strategy deserves the ability to 
+dynamically optimize based on reconfiguration behaviors. Accordingly, 
+this section introduces an enhanced adaptive reconfiguration mecha -
+nism considering communication limit, aiming to define the adversarial 
+behavior of UAV swarms during disintegration.
+UAV swarm disintegration is typically simulated by the probabilistic 
+removal of nodes. As nodes are progressively removed, information flow 
+can be disrupted, causing the network to shift from a connected state to a 
+disconnected one. It is assumed that each of the destroyed UAV is 
+completely destroyed during disintegration, and the connections to it 
+are lost [ 15 ]. Following the establishment of an initial heterogeneous 
+network, an adaptive reconfiguration mechanism is established to model 
+the self-healing behavior of UAV swarms during disintegration. Specif -
+ically, considering the self-organizing and self-adaptive capabilities of 
+the UAV, those with lost direct connections must quickly reestablish 
+communication with active UAVs according to Eqs. (1) - (5) . It is note -
+worthy that the reconfiguration rules favor allocating missions to nodes 
+with stronger channel capacities or more connections, thereby opti -
+mizing the network structure. The adaptive reconfiguration mechanism 
+ensures that the UAV swarm can recover its operational performance 
+and continue performing its designated missions. The details of the 
+adaptive reconfiguration mechanism are described in Algorithm 1 .
+Remark 1
+The heterogeneous UAV swarm presented in this study can restore its 
+functionality by reconfiguring itself based on Algorithm 1 during 
+disintegration.
+The algorithm is modular and scalable since the UAV swarm system 
+can change or reconstruct as necessary based on the mission or modeling 
+objectives. Fig. 5 demonstrates the adaptive reconfiguration of intra- 
+layer and inter-layer connections during disintegration on a simple 
+UAV swarm. In each step, a node (highlighted in black) is removed and 
+its communication link is also deleted. Subsequently, the network 
+reconfigures itself, reconnecting the remaining nodes based on Algo -
+rithm 1 and thereby updating its connectivity. As shown in the afore -
+mentioned algorithm, the introduced adaptive reconfiguration 
+mechanism can better reflect the self-organizing and self-adaptive ca -
+pabilities of UAV swarms in complex environments, ensuring robust 
+connectivity for dynamic UAV swarms during disintegration.
+3.3. Mission-oriented resilience metrics based on percolation theory
+Resilience is the capacity of engineered systems to withstand un -
+certain threats and recover from disruptive events. Thus, it is appro -
+priate to use resilience to assess the mission execution capability of UAV 
+swarms during disintegration. In this section, mission-oriented 
+Fig. 4. Constraints and prioritization rules of connection considering commu -
+nication limits.
+Y. Wang et al.                                                                                                                                                                                                                                   Reliability Engineering and System Safety 265 (2026) 111453 
+5 
+
+===== PAGE 6 =====
+Algorithm 1 
+Adaptive UAV swarm reconfiguration algorithm considering communication limits.
+Y. Wang et al.                                                                                                                                                                                                                                   Reliability Engineering and System Safety 265 (2026) 111453 
+6 
+
+===== PAGE 7 =====
+resilience metrics for heterogeneous UAV swarms are proposed based on 
+penetration theory [ 45 ].
+When nodes in a network are progressively attacked and removed, 
+the network could split and disintegrate. Traditional percolation theory 
+typically evaluates network resilience by examining the maximum 
+connectivity subset and percolation threshold [ 23 ]. However, in het -
+erogeneous UAV networks, the connectivity subset is not a plane but an 
+interconnected mission network composed of mission chains. Therefore, 
+mission-oriented percolation features must be defined for heterogeneous 
+UAV swarms. In this work, we mainly consider the capability of perco -
+lation blocking in disintegration scenarios in terms of connectivity 
+coverage and information exchangeability.
+Connectivity is a key metric for assessing network quality. In UAV 
+swarms, successful mission execution depends on the formation of 
+complete mission chains. The presence of multiple mission chains in the 
+network increases mission redundancy. To assess this connectivity, the 
+connectivity coverage ratio (CCR) is employed, which measures the 
+connectivity of the mission network from the communication layer to 
+the task layer. The CCR is calculated as follows: 
+CCR ( s ) =
+N
+C
+( s ) ⋅ N
+S
+( s ) ⋅ N
+T
+( s )
+N
+C
+( s
+0
+) ⋅ N
+S
+( s
+0
+) ⋅ N
+T
+( s
+0
+)
+(6) 
+where N
+C
+, N
+S
+, and N
+T 
+denote the number of UAVs in the connected 
+mission network within the communication, structure, and task layers, 
+respectively; and s
+0 
+denotes the node removal scale of occurrence of the 
+percolation.
+In a dynamic environment, the state of UAV swarms evolves in real- 
+time and interacts closely with the outside world, accompanied by the 
+loss and replenishment of swarm components. Efficient and reliable 
+information exchange among agents is essential for the successful 
+completion of the mission [ 46 ]. To quantify the swarm ’ s ability to 
+maintain information transmission in the meta-paths, we introduce a 
+refined metric, the information exchange ratio (IER). This metric reflects 
+the information propagation efficiency in the mission network, high -
+lighting the network ’ s ability to maintain critical communication 
+despite challenges. The IER can be expressed as follows: 
+IER ( s ) =
+∑
+N
+C
+( s )
+i = 1
+∑
+MP
+i
+( s )
+j = 1
+Δ
+ζ
+i
+j
+∑
+N
+C
+( s
+0
+)
+i = 1
+∑
+MP
+i
+( s
+0
+)
+j = 1
+Δ
+ζ
+i
+j
+(7) 
+where i and j represent nodes in the communication and task layer, 
+respectively; N
+C
+( s ) represents the number of communication nodes in 
+the network at removal scale s ; MP
+i
+( s ) refers to the meta-paths origi -
+nated at node i at removal scale s ; Δ denotes the time-sensitive factor, 
+Δ ∈ ( 0 , 1 ] ; and ζ
+i
+j 
+denotes the number of links for the j th meta-path 
+received by node i .
+It is crucial to assess the resilience of UAV swarms against different 
+types of disintegration strategies. Using two percolation metrics (see 
+Eqs. (6) and (7) ) introduced above, two mission-oriented resilience 
+metrics for heterogeneous UAV swarms are introduced following the 
+idea of Bruneau et al. [ 47 ]. The metrics are defined as follows: 
+R
+CCR
+=
+1
+S
+LC
+∫
+s
+0
++ S
+LC
+s
+0
+CCR ( s ) ds (8) 
+R
+IER
+=
+1
+S
+LC
+∫
+s
+0
++ S
+LC
+s
+0
+IER ( s ) ds (9) 
+where CCR ( s ) and IER ( s ) are the percolation metrics indicators for 
+functionality, ranging from 0 to 1; S
+LC 
+represents the control node 
+removal scale. The smaller value of R , the less resilient the targeted UAV 
+swarms become, and the more efficient the disintegration process is. The 
+primary objective of this study is to determine an optimal node removal 
+sequence for achieving the best disintegration effect, as illustrated by the 
+red curve in Fig. 6 .
+4. Adaptive disintegration strategy for heterogeneous UAV 
+swarms
+Heterogeneous UAV swarms, performing missions in hostile envi -
+ronments, will face significant risks if disrupted. Attackers can exploit 
+vulnerabilities in the adaptive UAV swarm network, significantly 
+compromising its resilience. To implement an adaptive disintegration 
+strategy for heterogeneous UAV swarms, the improved GRL, termed 
+ADHGR, is developed and illustrated in Fig. 7 .
+In the ADHGR, hyper-adjacency matrices and one-hot encoding are 
+first introduced to represent the heterogeneous topology of the UAV 
+swarms. Subsequently, the GRL module is used for heterogeneous graph 
+embedding and the adaptive selection of disintegration strategies to 
+significantly reduce the swarm ’ s resilience. Additionally, a two-phase 
+iterative training method is applied to optimize the disintegration 
+strategy. First, extensive offline training allows the model to evaluate 
+the effects of different strategies in stochastic UAV formation scenarios, 
+Fig. 5. Schematic of adaptive reconfiguration during disintegration.
+Y. Wang et al.                                                                                                                                                                                                                                   Reliability Engineering and System Safety 265 (2026) 111453 
+7 
+
+===== PAGE 8 =====
+providing a foundation for subsequent optimization. Then, the experi -
+ence replay mechanism is employed to repeatedly review historical ex -
+periences during training, enhancing the stability and generalization of 
+the strategy.
+4.1. Graph features pre-processing
+To process the heterogeneous information of the UAVs, we organize 
+the inputs into two components: node inputs and edge inputs. The het -
+erogeneity of the nodes is characterized by defining their features as 
+follows: 
+v =
+{
+v
+i
+⃒
+⃒
+v
+i
+= [ L
+i
+, k
+i
+] , v
+i
+∈ R
+F
+}
+(10) 
+where L is layer encoding, which is one-hot encoded as follows: [1, 0, 0] 
+for the communication layer, [0, 1, 0] for the structural layer, and [0, 0, 
+1] for the task layer; k denotes the degree.
+Understanding the interconnectivity and communication dynamics 
+of adaptive UAV swarms provides valuable insights for devising targeted 
+strategies to degrade the network ’ s resilience. To efficiently learn ab -
+stract information on edges from the UAV swarm network topology, the 
+adjacency matrix of the network topology is introduced as the input and 
+can be written as W [ 48 ]. Entries in W
+ij 
+reflect either the presence (via a 
+positive real value) or absence (denoted by zero) of direct connections 
+between nodes i and j . This matrix provides a structured framework to 
+explore the architecture of the network and the impact on functionality.
+Heterogeneous networks are inherently complex, and in order to 
+obtain heterogeneous network topology, tensors and supra-adjacency 
+matrices are introduced to represent heterogeneous networks in a 
+more advanced representation [ 49 ]. Characterized by their rank, tensors 
+serve as generalized matrices representing heterogeneous interactions 
+more effectively than conventional matrices. In this context, we utilize 
+rank-4 tensors, denoted by W
+a α
+b β
+. Specifically, the adjacency tensor W
+a α
+b β 
+enhances traditional adjacency matrix representations by incorporating 
+additional dimensions to account for inter-layer connections in hetero -
+geneous networks. It is defined as: 
+W
+a α
+b β
+=
+∑
+N
+i , j = 1
+w
+α β
+ij
+e
+a
+( i ) e
+b
+( j ) (11) 
+where a , b denote component indices in the tensor space; i , j are physical 
+node labels; α , β are layer indices; w
+α β
+ij 
+quantifies the connection strength 
+between node i in layer α and node j in layer β ; e
+a
+( i ) and e
+b
+( j ) are ca -
+nonical basis vectors.
+To capture heterogeneous network topology and dynamic charac -
+teristics in UAV swarms, a supra-adjacency matrix SA
+( i α )( j β )
+and a supra- 
+adjacency channel capacity matrix SAC
+( i α )( j β )
+are introduced. SA
+( i α )( j β )
+is 
+introduced to systematically compile intra- and inter-layer connections 
+into a single matrix, extending the adjacency tensor concept. Specif -
+ically, w
+α β
+ij 
+is a simple binary representation (0 or 1 indicates whether it is 
+connected or not). It encapsulates the entire multilayer network struc -
+ture, enabling a holistic view of both direct and cross-layer interactions: 
+SA
+( i α )( j β )
+= w
+α β
+ij
+(12) 
+where w
+α β
+ij 
+for α = β represents connections within the same layer, and 
+for α ∕= β denotes inter-layer connections.
+Additionally, the Cap
+i → j 
+between UAVs within and between layers is 
+analyzed considering the channel capacity among UAVs. As described in 
+Section 3.2 , if the channel capacity threshold Cap
+thresh 
+is met, UAVs are 
+considered potential connectivity relationships to each other, and the 
+strength of channel capacity can be expressed as F
+(
+Cap
+i → j
+)
+. Taking the 
+Fig. 6. Schematic representation of resilience on UAV swarms.
+Fig. 7. The framework of ADHGR.
+Y. Wang et al.                                                                                                                                                                                                                                   Reliability Engineering and System Safety 265 (2026) 111453 
+8 
+
+===== PAGE 9 =====
+SA
+( i α )( j β )
+matrix as a base, the supra-adjacency channel capacity matrix 
+SAC
+( i α )( j β )
+is obtained by substituting w
+α β
+ij 
+with F
+(
+Cap
+i → j
+)
+in Eq. 11 . The 
+channel capacity function can then be used as the physical features of 
+the corresponding link to determine the state of links. Thus, the edge 
+features are defined as: 
+e =
+{
+e
+( i α )( j β )
+⃒
+⃒
+e
+( i α )( j β )
+=
+[
+SA
+( i α )( j β )
+, SAC
+( i α )( j β )
+]}
+, e
+( i α )( j β )
+∈ R
+2
+(13) 
+It ’ s worth mentioning that SA
+( i α )( j β )
+and SAC
+( i α )( j β )
+are updated once 
+per disintegration step, indicating the dynamic interaction among UAVs. 
+Fig. 8 shows a schematic diagram of SA
+( i α )( j β )
+and SAC
+( i α )( j β )
+in a hetero -
+geneous UAV network structure. Panel (a) shows a heterogeneous UAV 
+swarm with 4 nodes per layer, with intra-layer undirected, and inter- 
+layer directed properties. Panel (b) and (c) demonstrate the matriciza -
+tion of the rank-4 adjacency tensor in the SA
+( i α )( j β )
+and SAC
+( i α )( j β )
+, flat -
+tening it into a rank-2 block matrix, respectively. Diagonal elements 
+indicate intra-layer connections, while off-diagonal elements represent 
+inter-layer connections, and the sparsity of 0 in the matrix indicates 
+isolated nodes. It is worth noting that the non-diagonal elements are not 
+symmetric due to the directed nature of inter-layer propagation. A mask 
+matrix M is applied to filter invalid connections and is given by: 
+SA
+( i α )( j β )
+← M ⊙ SA
+( i α )( j β )
+(14) 
+SAC
+( i α )( j β )
+← M ⊙ SAC
+( i α )( j β )
+(15) 
+This unified representation is pivotal for comprehensive analyses of 
+the heterogeneous UAV network, facilitating insights into its topology 
+and robustness.
+4.2. GRL module
+4.2.1. Encoder
+The purpose of the Encoder is to create expanded representations of 
+heterogeneous UAV swarms. GNNs have demonstrated superior per -
+formance in learning feature representations and generalizing across 
+networks. Using GNNs to encode the network state enables the capture 
+of intricate relationships within the layer-node-edge structure that may 
+not be apparent in the raw features.
+The implemented GNN in this study follows the message passing 
+(MP) framework [ 50 ], where each node is characterized by a set of 
+features, such as layer encoding and degree features, as well as edge 
+features derived from the supra-adjacency matrix and supra-adjacency 
+channel capacity matrix. Node embeddings are performed and these 
+embeddings are exchanged with neighboring nodes according to an 
+update rule. In this work, we utilize the Graph Isomorphism Network 
+with Edge Features (GINEConv) [ 51 ], which has demonstrated high 
+expressiveness and a significant improvement in generalization 
+performance, particularly in transfer learning tasks. The GINEConv ar -
+chitecture incorporates both node and edge features in its update rule, 
+which is crucial for capturing the fundamental information about het -
+erogeneous UAV swarms.
+On the basis of Section 4.1 , each node v
+i 
+is associated with an initial 
+feature vector v
+i
+∈ R
+F
+, and each edge e
+i → j 
+is associated with a feature 
+vector e
+( i α )( j β )
+∈ R
+2
+. For each layer l = 1 , ..., k , the embedding of node i is 
+updated using the embeddings of its neighboring node j ∈ N ( i ) and the 
+edge features e
+( i α )( j β )
+. The update rule is defined as: 
+v
+( l )
+i
+= ϕ ⋅
+[
+( 1 + ε ) v
+( l   1 )
+i
++
+∑
+j
+ReLU
+(
+W
+( l )
+v
+v
+( l   1 )
+j
++ W
+( l )
+e
+e
+( l )
+( i α )( j β )
+)
++ b
+( l )
+GNN
+]
+(16) 
+where v
+( l )
+i
+∈ R
+F 
+represents the embedding of node i at layer l ; v
+( l   1 )
+i 
+and 
+v
+( l   1 )
+j 
+denote the embeddings of node i and its neighbor j from the pre -
+vious layer, respectively; e
+( i α )( j β )
+∈ R
+2 
+is the feature vector of the edge 
+connecting nodes i and j ; ε denotes a learnable parameter controlling the 
+influence of the node ’ s previous features; ϕ ( ⋅ ) represents a rectified 
+linear unit (ReLU); W
+v 
+and W
+e 
+are learnable weight matrix for node and 
+edge features, respectively; b
+GNN 
+is a bias term.
+The final graph embedding is obtained by aggregating the embed -
+dings of all nodes in the network at the last GNN layer L , and is defined 
+as follows: 
+v
+G
+=
+1
+| V |
+∑
+i ∈ V
+v
+L
+i
+(17) 
+where v
+L
+i 
+is the embedding of node i at layer L .
+The proposed improved GNN framework can effectively perform 
+graph embedding of multi-layer relationships within UAV networks 
+while learning robust node and edge representations for heterogeneous 
+networks. This enables it to effectively capture the overall connectivity 
+and heterogeneous topology of the network. The GNN-based Encoder is 
+trained as part of the overall network training pipeline, using feedback 
+from Decoder to continuously adapt its graph embeddings based on the 
+evolving swarm topology.
+4.2.2. Decoder
+The Decoder uses reinforcement learning to perform node removal 
+actions, optimizing the disintegration process. Attack decision-making 
+in cyber-physical systems can be effectively addressed using reinforce -
+ment learning, where the problem is modeled as a Markov decision 
+process [ 52 ]. A value-based approach known as deep Q-learning (DQN) 
+is adopted in this work. In this approach, the DQN decoder interacts with 
+the environment at each episode t by analyzing the current network 
+state s
+t
+, which is represented by the graph embeddings generated by the 
+Fig. 8. Schematic of the SA
+( i α )( j β )
+and SAC
+( i α )( j β )
+in a heterogeneous UAV network.
+Y. Wang et al.                                                                                                                                                                                                                                   Reliability Engineering and System Safety 265 (2026) 111453 
+9 
+
+===== PAGE 10 =====
+GNN-based Encoder. Prior to the selection of an action, the list of valid 
+actions is updated by a filtering mechanism to exclude any nodes that 
+have already been removed. Then, an action a
+t 
+is taken by selecting a 
+node for removal from the remaining nodes in the network. After per -
+forming the action a
+t
+, the agent receives a reward r
+t
+. The key to disin -
+tegration decision-making is training the DQN. The Q-value of a 
+state-action pair Q ( s
+t
+, a
+t
+) in DQN are determined as: 
+Q ( s
+t
+, a
+t
+) = W
+fc 2
+⋅ ReLu
+ 
+W
+fc 1
+⋅ φ ( s
+t
+, a
+t
+) + b
+RL
+)
+(18) 
+where φ ( s
+t
+, a
+t
+) represents the combined state-action embedding pro -
+duced by the GNN; W
+fc 1 
+and W
+fc 2 
+are the weights for the fully connected 
+layers; b
+RL 
+is the bias term in the DQN.
+The agent uses ϵ -greedy strategy to select actions at each iteration, 
+expressed as follows: 
+π ( s
+t
+) =
+⎧
+⎨
+⎩
+arg max
+a t
+Q ( s
+t
+, a
+t
+) with 1   ϵ
+random a
+t
+with ϵ
+(19) 
+To enhance the stability and efficiency of the training process, this 
+work adopts an off-policy DQN framework. Two key mechanisms in off- 
+policy DQN learning are the target network and experience replay, as 
+shown in Fig. 9 . The target network is used to compute target Q-values 
+for training the Q-network. Its parameters are updated periodically 
+(every n episodes) by copying the parameters of the Q-network. During 
+episodes between updates, the target network remains unchanged, 
+allowing the Q-network to stabilize during training. For experience 
+replay, there is a dedicated replay memory to store the experience 
+observed to eliminate the correlation between training data. The 
+sampled experiences are used to update the Q-values, and the resulting 
+loss is minimized through backpropagation. This jointly updates the 
+weights of both the GNN encoder, which captures the structural features 
+of the network, and the DQN decoder, which determines the disinte -
+gration strategy. This coordinated training process enables the encoder 
+to adapt to the evolving network topology, while the decoder progres -
+sively improves its disintegration strategy. The loss function L ( θ ) used to 
+train the Q-network is the mean squared error (MSE) between predicted 
+and target Q-values, which can be calculated as follows: 
+L ( θ ) = ( y
+t
+  Q ( s
+t
+, a ; θ ))
+2
+(20) 
+where θ refers to all of the trainable weights and biases in both the GNN 
+and the DQN; y
+t 
+is the target Q-value computed using the target network, 
+and is computed using the Bellman equation, as shown in Eq. (21) : 
+y
+t
+= r ( s
+t
+, a
+t
+) + γ max
+a
+ʹ
+Q ( s
+t + 1
+, a
+ʹ
+;
+̂
+θ
+RL
+) (21) 
+where γ denotes the discount factor; 
+̂
+θ
+RL 
+denotes the parameters of the 
+target Q-network; r ( s
+t
+, a
+t
+) corresponds to the reward function.
+The reward function r ( s
+t
+, a
+t
+) is designed to reward actions that result 
+in a sharp decrease in the mission execution capability of UAV swarms. It 
+is defined as a weighted combination of changes in two percolation 
+metrics presented in Section 3.3 , and expressed as follows: 
+r ( s
+t
+, a
+t
+) =   [ α ⋅Δ CCR + ( 1   α ) ⋅Δ IER ] (21 ʹ ) 
+where α ∈ [ 0 , 1 ] denotes a weighting parameter that prioritizes the 
+importance of CCR and IER . A larger reward r ( s
+t
+, a
+t
+) is given for actions 
+that cause significant network disruptions, guiding the agent toward 
+more impactful strategies.
+4.3. ADHGR algorithm
+In this section, an adaptive disintegration strategy algorithm ADHGR 
+for heterogeneous UAV swarms based on GRL is proposed. It aims to 
+systematically remove nodes from the UAV swarm network, leading to a 
+rapid decrease in the penetration metrics, which consequently weakens 
+the resilience of the UAV swarms. This disintegration process is guided 
+by GRL, with both the encoder (GNN) and decoder (DQN) components 
+playing a key role. The algorithm proceeds as follows:
+Firstly, graph features are preprocessed from the complex UAV 
+network according to Section 4.1 . In the second step, the GNN trans -
+forms the features of nodes and edges into a high-dimensional space to 
+generate an embedding representation, which serves as input states for 
+DQN. Within the DQN framework, the reinforcement learning agent uses 
+these states to evaluate the Q-values of actions and selects a node to be 
+removed. The GNN encoder is trained end-to-end with the DQN decoder. 
+In each training loop, the GNN encoder receives feedback based on the 
+DQN decoder ’ s actions and improves its graph embeddings to ensure the 
+network representation remains aligned with the evolving swarm 
+structure. In the third step, a large number of attack simulations are 
+conducted to generate diverse experiences. Due to the correlation be -
+tween decisions and the instability of training labels as the Q-Network is 
+updated, the DQN is difficult to converge, therefore experience replay is 
+required to improve the stability of the Q-Network. In the fourth step, a 
+subset of these experiences is sampled, and the error between the Q 
+value output from the current Q network and the target Q value is 
+calculated. The error is minimized through backpropagation ∇
+θ
+L ( θ ) to 
+update the weights of both the GNN θ
+GNN 
+and the reinforcement learning 
+θ
+RL
+, gradually aligning the Q-value predictions of the model with the 
+true action-value function. This procedure ensures that the agent 
+evolves from a dummy attacker to a smart one, capable of executing 
+efficient and strategic disintegrations on UAV networks. For clarity, we 
+summarize the above procedures in Algorithm 2 .
+Fig. 9. Flowchart for updating Q-network in DQN.
+Y. Wang et al.                                                                                                                                                                                                                                   Reliability Engineering and System Safety 265 (2026) 111453 
+10 
+
+===== PAGE 11 =====
+5. Case study and results
+The feasibility of the proposed algorithm is experimentally validated 
+by applying the trained ADHGR to disintegration scenarios with four 
+distinct network sizes. To benchmark its performance, the same sce -
+narios are tested against several baseline strategies for comparison, 
+further demonstrating the superiority of ADHGR. The adaptability of the 
+proposed method to environmental fluctuations are exhibited through 
+varying communication parameters. Finally, an ablation study confirms 
+the critical contributions of each component, reinforcing the overall 
+effectiveness of the proposed ADHGR approach. The simulation is 
+implemented using Python 3.9.20 and NetworkX 3.2.1, running on an 
+Intel i7-12700KF processor with 32 GB of RAM. Training ADHGR on a 
+150-node swarm takes 8 hours. Once trained, it supports real-time 
+inference for UAV swarms disintegration, with each node removal step 
+requiring only 0.4 seconds, enabling near real-time deployment.
+5.1. Configurations
+A case simulation of an attack scenario is carried out using the self- 
+organizing dynamic model established in Section 3.2 . Multiple UAVs 
+are strategically deployed within a predefined cubic region (180 × 180 
+× 120, the unit of the region is a patch), where they communicate with 
+one another within their respective communication range to exchange 
+information. Based on connectivity constraints and prioritization rules, 
+the UAVs dynamically build intra- and inter-layer links to form a multi- 
+layer heterogeneous network. Given the self-organized and self-adaptive 
+manner of UAV swarms, the network topology is variable during disin -
+tegration. The key parameters of the adaptive heterogeneous UAV 
+swarm in the simulation scenario are detailed in Table 1 .
+After constructing heterogeneous UAV swarm model, the swarm is 
+disintegrated to weaken the resilience of the enemy UAV swarm. The 
+experiments are conducted across four scenarios with UAV swarm sizes 
+of 60, 90, 120, and 150, respectively. The proposed ADHGR approach is 
+employed, using a dataset of 200 swarms with stochastic position con -
+figurations for experience replay to train and optimize the disintegration 
+strategy. Table 2 shows the hyperparameter settings for ADHGR.
+Taking the scenario with a UAV swarm size of 150 as an example, 
+model parameters are saved every 150 iterations during training. As 
+training progresses, the loss function gradually stabilizes. The parame -
+ters recorded at every 150 iterations are loaded into the ADHGR model, 
+which is then applied to a test set comprising five stochastic networks, 
+each with 150 nodes. The average resilience value of CCR and IER for 
+each network is calculated, serving as a performance metric for ADHGR. 
+As shown in Fig. 10 , the average resilience values steadily decrease and 
+eventually stabilize as training proceeds, indicating that ADHGR 
+continuously improves and reaches a well-performed level.
+5.2. Baseline disintegration strategies for comparison
+When assessing the impact of a disintegration strategy on the reli -
+ability of a complex network, such strategies are typically categorized as 
+either random disintegration or targeted disintegration. A random 
+attack is a complete random removal of a certain percentage of nodes 
+from the network, while targeted attacks are the removal of a certain 
+percentage of nodes in a defined order [ 53 ]. For comparison, the 
+following attacks have been implemented and benchmarked in the same 
+UAV swarm model. These attacks include a random disintegration and 
+four targeted disintegration strategies, as described below: 
+(1) Random disintegration (RD): This strategy is the simplest disin -
+tegration strategy, 1 / N is the probability of each UAV in swarms 
+being removed. That is, attackers randomly choose one UAV to 
+attack at each step, and then the attacked UAV and corresponding 
+communication links are removed.
+(2) Dynamic degree-based disintegration (DDD): This strategy tar -
+gets UAVs dynamically based on their degree at each step. At 
+every attack iteration, the UAV with the highest degree is iden -
+tified and removed from the network. This attack is adaptive, 
+recalculating the degree of UAVs after each removal to maximize 
+the disruption to network connectivity and efficiency. The strat -
+egy targets nodes with the highest local connectivity to maximize 
+impact.
+(3) Dynamic betweenness-based disintegration (DBD): This strategy 
+focuses on the betweenness centrality of UAVs, targeting those 
+that serve as critical hubs for communication flow within the 
+network. At each step, the UAV with the highest betweenness 
+centrality is removed, and the metric is recalculated after every 
+attack. This approach disrupts key routing paths and weakens the 
+swarm ’ s ability to maintain efficient information flow.
+(4) Dynamic closeness-based disintegration (DCD): This strategy 
+prioritizes UAVs with the highest closeness centrality, which 
+measures how close a node is to all other nodes in terms of 
+shortest paths. At each step, the UAV with the maximum close -
+ness centrality is removed, dynamically recalculating the metric 
+after each step. This strategy aims to increase the communication 
+distance and fragmentation within the swarm.
+(5) Dynamic PageRank-based disintegration (DPD): This strategy 
+leverages the PageRank algorithm to identify influential UAVs 
+based on their global importance within the network. At each 
+step, the UAV with the highest PageRank score is removed, and 
+the scores are updated dynamically after each attack. This strat -
+egy targets nodes that are critical for the global structure and 
+information distribution of the network.
+5.3. Simulation results
+After training, the optimized ADHGR model is then utilized for real- 
+time application on 20 previously unseen stochastic network configu -
+rations to verify its adaptability and robustness. Additionally, a com -
+parison is performed between the disintegration effect of the proposed 
+ADHGR and the baseline strategies, using UAV swarms with identical 
+stochastic position configurations.
+The percolation metrics CCR and IER of the proposed UAV swarm 
+model are investigated as shown in Fig. 11 . The simulation results show 
+that the values of CCR and IER decrease sharply under different disin -
+tegration strategies, and our proposed ADHGR approach reduces the 
+values of the two metrics faster than all the baseline approaches, espe -
+cially in the early stages of disintegration. The ADHGR-based strategies 
+exhibit more adaptive and effective percolation blocking capabilities. 
+For instance, Tables 3 and 4 present the values of two percolation 
+metrics for various disintegration strategies applied to a UAV swarm of 
+size 150. It can be seen that the ADHGR approach achieves a greater 
+reduction in both CCR and IER with a lower node removal scale 
+compared to baseline disintegration strategies. Notably, ADHGR ach -
+ieves the lowest percolation threshold (43.3 %) outperforms all base -
+lines by a substantial margin (RD: 87.3 %, DDD: 81.3 %, DBD: 76.7 %, 
+DCD: 80.6 %, DPD: 84.6 %), confirming its exceptional penetration- 
+blocking capability, which is essential for meeting the rapid strike re -
+quirements. In addition, the simulation results under different size sce -
+narios show that our proposed ADHGR approach is scalable and 
+adaptive to give an optimized node removal sequence under different 
+swarm size scenarios.
+Figs. 12-15 shows the probability density evolution for the sequence 
+of node removal across different layers. This is done under various 
+disintegration strategies for UAV swarm sizes of 60, 90, 120, and 150. 
+The communication, structure, and task layers are represented by blue, 
+red, and green, respectively. It can be found that at the beginning of the 
+disintegration, the layer types of nodes removed under RD, DDD, DBD, 
+and DCD strategies are evenly distributed, and only the DPD and ADHGR 
+strategies exhibit an attacking trajectory focused on the weak layers. 
+Y. Wang et al.                                                                                                                                                                                                                                   Reliability Engineering and System Safety 265 (2026) 111453 
+11 
+
+===== PAGE 12 =====
+Algorithm 2 
+ADHGR: Graph reinforcement learning-based adaptive disintegration strategy for heterogeneous UAV swarms.
+Y. Wang et al.                                                                                                                                                                                                                                   Reliability Engineering and System Safety 265 (2026) 111453 
+12 
+
+===== PAGE 13 =====
+Specifically, the ADHGR approach prioritizes the attack on the 
+communication layer nodes, while the DPD attacks the task layer nodes 
+first. Three Layered disintegration baselines are introduced to probe the 
+relative importance of each functional layer: preferential communica -
+tion layer disintegration (PCD), preferential structure disintegration 
+(PSD), and preferential task disintegration (PTD). Fig. 16 shows the 
+resulting CCR and IER trajectories for a UAV swarm consisting of 150 
+nodes. PCD triggers the fastest disintegration in both metrics, followed 
+by PTD and PSD, which underscore the communication layer ’ s critical 
+role in this scenario. Remarkably, ADHGR tracks PCD almost identically 
+during steps, and even disintegrates better in the early stage, 
+demonstrating that the proposed ADHGR strategy has autonomously 
+identified the function-based globally weak nodes in heterogeneous 
+UAV swarms without being hard-coded to do so.
+An example of the connectivity state of heterogeneous UAV swarms, 
+after 30 % of the nodes are removed under various disintegration stra -
+tegies, is shown in Fig. 17 for a UAV swarm size of 150. Blue nodes 
+represent communication layer nodes, red nodes represent structural 
+layer nodes, and green nodes represent task layer nodes. It can be 
+observed that ADHGR-based disintegration primarily targets globally 
+weak nodes. Specifically, it is evident that there are almost no 
+communication nodes left in the heterogeneous network at a removal 
+scale of 30 %. In contrast to other targeted disintegrations that usually 
+evenly remove nodes with higher centrality at each layer, but less 
+impact on global network percolation blocking. Thus, the proposed 
+ADHGR approach differs from traditional approaches based on simple 
+centrality metrics. It adaptively learns topological relationships in 
+complex heterogeneous networks and globally identifies the most crit -
+ical nodes, thus blocking the percolation process of target UAV swarms 
+as much as possible.
+The resilience of heterogeneous UAV swarms is further evaluated 
+based on the resilience assessment approach introduced in Section 3.3 . 
+Fig. 18 illustrates the resilience evaluation results under different 
+disintegration strategies. The comparison reveals that the proposed 
+ADHGR approach, applied to scenarios with different network sizes, 
+resulted in the lowest resilience values, proving its effectiveness and 
+superiority. Additionally, Table 5 provides statistics on the resilience 
+values computed for different disintegration strategies. In swarms of 60, 
+90, 120 and 150 UAVs, the proposed ADHGR approach achieves mean 
+reductions in CCR resilience of 25.3 %, 28.5 %, 39.2 %, and 41.6 %, 
+respectively, and IER resilience reductions of 31.0 %, 32.2 %, 41.1 %, 
+and 42.8 %, when compared to the average value of the baseline 
+disintegration strategies. These results indicate that the proposed 
+ADHGR approach significantly reduces the percolation resilience 
+compared to traditional targeted disintegration strategies. Furthermore, 
+as the network size increases, the reduction effect becomes more pro -
+nounced, highlighting scalability and superior performance of the pro -
+posed approach. Based on these findings, attackers can quickly identify 
+optimal targets for UAV swarm disintegration and minimize the resil -
+ience of heterogeneous UAV swarms, thereby disrupting the mission 
+execution capabilities of the targeted UAV swarms. The proposed 
+ADHGR approach provides valuable tools for designing effective disin -
+tegration strategies targeting heterogeneous UAV swarms.
+5.4. Sensitivity analysis under varied communication conditions
+To provide a more comprehensive evaluation of the ADHGR strategy 
+under varied communication conditions, we conducted a systematic 
+sensitivity analysis using a UAV swarm of size 150. Three key commu -
+Table 1 
+Parameters and definitions for the simulation scenario.
+Parameters Value Description
+C: S: T 1: 3: 2 Ratio of UAVs by layers
+k
+intra
+max
+3 Maximum number of intra-layer connections for each 
+UAV
+k
+inter
+max
+3 Maximum number of inter-layer connections for each 
+UAV
+B 0.5 MHz Bandwidth
+P
+0
+100 dB Transmission power
+N
+0
+1 dB Noise power
+α 3 Path loss exponent
+β 0.1 Adjusting factor for degree
+s 0.5
+A constant to adjust the midpoint of F
+(
+Cap
+i → j
+)
+γ
+0.1
+A constant to control the decreasing rate of F
+(
+Cap
+i → j
+)
+Cap
+C
+thresh
+100 bit/s Channel capacity threshold in communication layer
+Cap
+S
+thresh
+400 bit/s Channel capacity threshold in structure layer
+Cap
+T
+thresh
+700 bit/s Channel capacity threshold in task layer
+Table 2 
+Hyperparameter settings of ADHGR.
+Hyperparameter Value Description
+Experience replay pool 
+capacity
+20000 Capacity of the experience replay pool, the 
+larger the longer training time and better 
+training performance
+Learning rate 0.0001 Learning rate adopted by optimizers Adam, 
+the larger the harder to converge and the 
+slower to train
+Discount factor 0.99 Discount factor in Q learning, the larger the 
+longer training time
+Batch size 32 Number of samples in batch training, too 
+large will lead to poor generalization 
+performance
+Epsilon 0.1 Parameter used in the epsilon-greedy 
+strategy, defining the probability of selecting 
+a random action
+Weighting parameter of 
+CCR and IER
+0.5 Parameter that prioritizes the importance of 
+CCR and IER in the reward function
+Fig. 10. Performance of ADHGR on the test set as training progresses.
+Y. Wang et al.                                                                                                                                                                                                                                   Reliability Engineering and System Safety 265 (2026) 111453 
+13 
+
+===== PAGE 14 =====
+nication parameters, bandwidth B , noise power N
+0
+, and path loss 
+exponent α , are perturbed to simulate realistic operating environments. 
+The bandwidth and noise power are varied by ± 20 % [ 54 , 55 ], while the 
+path loss exponent is adjusted by ± 0.1 [ 56 ], based on the baseline 
+configuration [ 20 ] of 0.5 MHz for bandwidth, 1 dB for noise power, and 
+3 for the path loss exponent. These variations are designed to simulate 
+the interference or channel fluctuation commonly encountered in 
+real-world UAV swarm deployments.
+As shown in Fig. 19 , and consistent with expectations, reducing 
+bandwidth, increasing noise power, or increasing path loss exponent 
+Fig. 11. The decline curve of CCR and IER under different disintegration strategies (N = 60, 90, 120, 150; top to bottom).
+Table 3 
+The value of CCR under different disintegration strategies with removal scale.
+Removal scale of UAV 
+swarm
+RD DDD DBD DCD DPD ADHGR
+10 % 0.746 0.664 0.611 0.759 0.806 0.464
+20 % 0.538 0.518 0.556 0.570 0.532 0.307
+30 % 0.371 0.269 0.303 0.344 0.235 0.042
+40 % 0.206 0.168 0.143 0.238 0.131 0.021
+50 % 0.139 0.078 0.060 0.115 0.043 0
+60 % 0.047 0.033 0.032 0.047 0.034 0
+70 % 0.019 0.011 0.003 0.007 0.003 0
+80 % 0.009 0.002 0 0.001 0.002 0
+90 % 0 0 0 0 0 0
+100 % 0 0 0 0 0 0
+Table 4 
+The value of IER under different disintegration strategies with removal scale.
+Removal scale of UAV 
+swarm
+RD DDD DBD DCD DPD ADHGR
+10 % 0.794 0.755 0.746 0.833 0.849 0.534
+20 % 0.661 0.579 0.801 0.733 0.594 0.395
+30 % 0.536 0.388 0.475 0.665 0.380 0.095
+40 % 0.357 0.260 0.257 0.530 0.236 0.055
+50 % 0.266 0.128 0.152 0.093 0.123 0
+60 % 0.114 0.047 0.059 0.074 0.112 0
+70 % 0.069 0.060 0.008 0.021 0.024 0
+80 % 0.037 0.017 0 0.004 0.036 0
+90 % 0 0 0 0 0 0
+100 % 0 0 0 0 0 0
+Y. Wang et al.                                                                                                                                                                                                                                   Reliability Engineering and System Safety 265 (2026) 111453 
+14 
+
+===== PAGE 15 =====
+leads to a slight decline in the resilience performance of heterogeneous 
+UAV swarms under the four targeted disintegration strategies. Band -
+width is positively correlated with CCR and IER resilience values during 
+disintegration, whereas noise power and the path loss exponent show a 
+negative correlation. This can be attributed to the fact that increased 
+bandwidth and reduced noise power or path loss exponent enhance the 
+channel capacity Cap
+i → j
+, thereby improving communication efficiency 
+and maintaining redundancy throughout the disintegration process.
+Additionally, it is observed that under varying UAV swarm 
+communication parameters, the ADHGR strategy consistently yields 
+lower CCR and IER resilience values compared to the five baseline 
+strategies. Its disintegration performance remains comparable to that 
+under baseline settings, with resilience values deviating by no more than 
+5 % on average. These results underscore the robustness of ADHGR, 
+confirming its adaptability to a wide range of communication environ -
+ments, while efficiently executing disintegration targeting UAV swarms 
+even under fluctuating and challenging environments.
+5.5. Ablation studies
+Model ablation studies are conducted to evaluate the significance of 
+each component in the ADHGR framework by selectively removing or 
+Fig. 12. Probability density evolution of removal sequences under different strategies, N = 60.
+Fig. 13. Probability density evolution of removal sequences under different strategies, N = 90.
+Fig. 14. Probability density evolution of removal sequences under different strategies, N = 120.
+Fig. 15. Probability density evolution of removal sequences under different strategies, N = 150.
+Fig. 16. The functionality curve in three layered disintegration strategies.
+Y. Wang et al.                                                                                                                                                                                                                                   Reliability Engineering and System Safety 265 (2026) 111453 
+15 
+
+===== PAGE 16 =====
+modifying individual modules. To isolate the effects of each component, 
+we compare four variants of ADHGR against the full model, while 
+keeping all other hyperparameters and training data constant. The 
+following four variants are examined: 
+(1) ADHGR w/o edge features: Erase all edge features, and the 
+encoder receives only node features.
+(2) ADHGR w/o node features: Erase all node features, and the 
+encoder relies solely on edge features.
+(3) ADHGR w/o GNN: Replace the two-layer GINEConv encoder with 
+a two-layer MLP.
+(4) ADHGR w/o offline training: Eliminate the need for a replay 
+buffer and does not perform offline training with stored 
+experiences.
+The performance of each variant in terms of the resilience metrics are 
+shown in Fig. 20 . The comparison reveals that all variants underperform 
+the complete ADHGR model, demonstrating the necessity of each 
+module. Specifically, removing either heterogeneous edge features or 
+node features degrades disintegration performance, proving that feature 
+fusion is indispensable. Replacing GINEConv with an MLP causes a 
+considerable performance drop. This result emphasises the effectiveness 
+Fig. 17. Network states of heterogeneous UAV swarms with 30 % node removal.
+Fig. 18. Resilience assessment of UAV swarms under different disintegration strategies.
+Y. Wang et al.                                                                                                                                                                                                                                   Reliability Engineering and System Safety 265 (2026) 111453 
+16 
+
+===== PAGE 17 =====
+of the GNN encoder in capturing topological features. ADHGR w/o 
+offline training shows the most significant degradation in disintegration 
+performance, underscoring the crucial role of offline training in enabling 
+efficient disintegration. These ablation results validate the comple -
+mentary contributions of graph features pre-processing, GNN encoder, 
+and DQN decoder in the proposed ADHGR framework.
+In addition, we examine the effect of the weighting parameter α in 
+the reward function, with values ranging from 0 to 1. As shown in 
+Fig. 21 , the best performance occurs at α = 0 . 5, yielding the lowest CCR 
+and IER resilience values. This suggests that α = 0 . 5 provides an optimal 
+balance between connectivity and information transfer efficiency, 
+resulting in the highest disintegration efficiency.
+6. Conclusions
+Heterogeneous UAV swarm combat enables precise target selection, 
+rapid mobility, and multi-dimensional attacks, forming a new type of 
+agile and precise combat force system. From an attacker ’ s perspective, 
+efficiently disintegrating enemy heterogeneous UAV swarms is a highly 
+strategic goal. To address this, an adaptive reconfiguration model is 
+proposed to support the self-organization and self-adaptation of UAV 
+swarms, taking communication limits into account. Using percolation 
+theory, mission-oriented resilience metrics for heterogeneous UAV 
+swarms are developed. Additionally, the ADHGR algorithm is proposed 
+to facilitate the adaptive and efficient optimization of disintegration 
+strategies. These advancements are expected to provide valuable in -
+sights for future battlefield command and control. The main conclusions 
+are as follows: 
+(1) Given the limitation of communication, an improved self- 
+organizing model for heterogeneous UAV swarms is proposed. 
+By integrating node connectivity and channel capacity functions 
+Table 5 
+Statistics on the resilience value under different disintegration strategies.
+UAV swarm size Disintegration strategy R
+CCR
+R
+IER
+Mean Std. Mean Std.
+60 RD 0.232 0.035 0.311 0.037
+DDD 0.205 0.035 0.283 0.046
+DBD 0.171 0.036 0.238 0.041
+DCD 0.169 0.032 0.249 0.044
+DPD 0.208 0.041 0.275 0.053
+ADHGR 0.147 0.035 0.187 0.047
+90 RD 0.243 0.020 0.316 0.024
+DDD 0.211 0.027 0.282 0.039
+DBD 0.200 0.029 0.271 0.033
+DCD 0.192 0.023 0.263 0.036
+DPD 0.238 0.034 0.306 0.041
+ADHGR 0.155 0.049 0.195 0.063
+120 RD 0.209 0.014 0.281 0.017
+DDD 0.210 0.022 0.279 0.029
+DBD 0.217 0.024 0.289 0.029
+DCD 0.200 0.023 0.273 0.035
+DPD 0.241 0.020 0.305 0.025
+ADHGR 0.131 0.038 0.168 0.045
+150 RD 0.238 0.013 0.327 0.014
+DDD 0.204 0.020 0.269 0.025
+DBD 0.228 0.024 0.300 0.026
+DCD 0.219 0.023 0.294 0.030
+DPD 0.250 0.018 0.313 0.019
+ADHGR 0.133 0.043 0.172 0.062
+Fig. 19. Resilience assessment of UAV swarms under different disintegration strategies.
+Y. Wang et al.                                                                                                                                                                                                                                   Reliability Engineering and System Safety 265 (2026) 111453 
+17 
+
+===== PAGE 18 =====
+into connection probability rules, communication constraints and 
+prioritization rules are established, ensuring a more accurate and 
+realistic representation of the self-healing behavior for hetero -
+geneous UAV swarms.
+(2) Two percolation metrics, CCR and IER, are introduced, and the 
+mission-oriented resilience metrics are proposed based on 
+percolation principle, which can reflect the mission execution 
+capability of heterogeneous UAV swarms during disintegration.
+(3) The proposed ADHGR approach combines one-hot encoding with 
+the super-adjacency matrix to efficiently embed heterogeneous 
+graph features. Using GRL, it adaptively generates optimized 
+node removal sequences and continuously updates the strategy 
+through offline training with empirical replay.
+(4) Traditional centrality-based disintegration strategies struggle 
+with the structural and functional complexity of heterogeneous 
+networks. It is shown that the proposed ADHGR approach can 
+effectively learn and identify globally weak nodes and signifi -
+cantly reduce the network resilience, even in complex and 
+evolving network environments. Therefore, the new proposed 
+model offers an adaptive framework for vulnerability identifica -
+tion and disintegration decision-making targeting heterogeneous 
+UAV swarms.
+Future work can build on the contributions of this paper by 
+addressing the following enhancements:
+The current model assumes ideal access to communication parame -
+ters, which may not be available in real-world scenarios. While distance- 
+based adjacency matrices derived from observable parameters can serve 
+as practical approximations, they fail to capture the dynamic and 
+complex nature of real heterogeneous UAV swarms. Future work could 
+integrate uncertainty quantification and adversarial sensing techniques 
+to bridge the gap between theoretical models and real-world 
+applications.
+The scalability of the algorithm is limited by the increasing graph 
+size and node interactions as the swarm expands. Larger UAV swarms 
+lead to longer training and inference time, posing challenges for real- 
+time applications and large-scale deployments. Future research may 
+need to incorporate optimizations such as parallel processing and graph 
+sparsification to handle these increased computational demands 
+efficiently.
+CRediT authorship contribution statement
+Yong Wang: Writing – review & editing, Writing – original draft, 
+Conceptualization. Jiawei Cui: Supervision, Software. Changhai Zhai: 
+Supervision, Funding acquisition.
+Declaration of competing interest
+We declare that we have no financial and personal relationships with 
+other people or organizations that can inappropriately influence our 
+work, and there is no professional or other personal interest of any na -
+ture or kind in any product, service and/or company that could be 
+construed as influencing the position presented in, or the review of, the 
+manuscript entitled “ ADHGR: An Optimized Adaptive Disintegration 
+Strategy Targeting Heterogeneous UAV Swarms Based on Graph Rein -
+forcement Learning ” .
+Acknowledgements
+This investigation is supported by the National Key R & D Program of 
+China (No. 2023YFC3805100), the National Natural Science Foundation 
+Fig. 20. Comparison among ADHGR variants.
+Fig. 21. Sensitivity analysis of weighting parameter of CCR and IER .
+Y. Wang et al.                                                                                                                                                                                                                                   Reliability Engineering and System Safety 265 (2026) 111453 
+18 
+
+===== PAGE 19 =====
+of China (No. 52494963 and 52222811). These supports are greatly 
+appreciated.
+Data availability
+Data will be made available on request.
+References
+[1] Yang Y, Guo X, Hai X, Feng Q, Sun B, Wang Z. Modeling and vulnerability analysis 
+of UAV swarm based on two-layer multi-edge complex network. Reliab Eng Syst 
+Saf 2025;256:110779 .
+[2] Ershen WA, Fan L, Chen H, et al. MADRL-based UAV swarm non-cooperative game 
+under incomplete information. Chin J Aeronaut 2024;37(6):296 – 306 .
+[3] Kong L, Wang L, Cao Z, Wang X. Resilience evaluation of UAV swarm considering 
+resource supplementation. Reliab Eng Syst Saf 2024;241:109673 .
+[4] Li J, Zhao D, Jiang J, Yang K, Chen Y. Capability oriented equipment contribution 
+analysis in temporal combat networks. IEEE Trans Syst Man Cybern Syst 2018;51 
+(2):696 – 704 .
+[5] Wang LZ, Zhao XJ, Zhang Y, et al. Unmanned aerial vehicle swarm mission 
+reliability modeling and evaluation method oriented to systematic and networked 
+mission. Chin J Aeronaut 2021;34(2):466 – 78 .
+[6] Sinex CH, Lilly TC, Harlow MA. Using the war room process to explore network- 
+centric warfare. Johns Hopkins APL Tech Dig 2000;21(3):368 – 77 .
+[7] Deptula DA, Penney HR, Stutzriem LA, et al. Restoring America ’ s military 
+competitiveness: mosaic warfare. Mitchell Institute for Airpower Studies; 2019 .
+[8] Cai Q, Alam S, Liu J. On the robustness of complex systems with multipartitivity 
+structures under node attacks. IEEE Trans Control Netw Syst 2019;7(1):106 – 17 .
+[9] Xu B, Bai G, Liu T, Fang Y, Zhang YA, Tao J. An improved swarm model with 
+informed agents to prevent swarm-splitting. Chaos Solitons Fractals 2023;169: 
+113296 .
+[10] Fotouhi A, Qiang H, Ding M, Hassan M, Giordano LG, Garcia-Rodriguez A, et al. 
+Survey on UAV cellular communications: practical aspects, standardization 
+advancements, regulation, and security challenges. IEEE Commun Surveys Tuts 
+2019;21(4):3417 – 42 .
+[11] Wandelt S, Xu Y, Sun X. Measuring node importance in air transportation systems: 
+on the quality of complex network estimations. Reliab Eng Syst Saf 2023;240: 
+109596 .
+[12] Hunt K, Agarwal P, Zhuang J. On the adoption of new technology to enhance 
+counterterrorism measures: an attacker – defender game with risk preferences. 
+Reliab Eng Syst Saf 2022;218:108151 .
+[13] Jiang B, Shen Q, Shi P. Neural-networked adaptive tracking control for switched 
+nonlinear pure-feedback systems under arbitrary switching. Automatica 2015;61: 
+119 – 25 .
+[14] Yaacoub JP, Noura H, Salman O, Chehab A. Security analysis of drones systems: 
+attacks, limitations, and recommendations. Internet Things 2020;11:100218 .
+[15] Bai G, Li Y, Fang Y, Zhang YA, Tao J. Network approach for resilience evaluation of 
+a UAV swarm by considering communication limits. Reliab Eng Syst Saf 2020;193: 
+106602 .
+[16] Motlagh NH, Kortoçi P, Su X, et al. Unmanned aerial vehicles for air pollution 
+monitoring: A survey. IEEE Internet Things J 2023;10(24):21687 – 704 .
+[17] Li Y, St-Hilaire M, Kunz T. Improving routing in networks of UAVs via scoped 
+flooding and mobility prediction. IFIP Wireless Days Dublin 2012:1 – 6 .
+[18] Tran HT. A complex networks approach to designing resilient system-of-systems. 
+Georgia Institute of Technology; 2016 .
+[19] Li H, Sun Q, Wang M, Liu C, et al. A baseline-resilience assessment method for UAV 
+swarms under heterogeneous communication networks. IEEE Syst J 2022;16(4): 
+6107 – 18 .
+[20] Xu B, Liu T, Bai G, Tao J, Zhang YA, Fang Y. A multistate network approach for 
+reliability evaluation of unmanned swarms by considering information exchange 
+capacity. Reliab Eng Syst Saf 2022;219:108221 .
+[21] Feng Q, Hai XS, Sun B, et al. Resilience optimization for multi-UAV formation 
+reconfiguration via enhanced pigeon-inspired optimization. Chin J Aeronaut 2022; 
+35(1):110 – 23 .
+[22] Wan Z, Mahajan Y, Kang BW, Moore TJ, Cho JH. A survey on centrality metrics and 
+their network resilience analysis. IEEE Access 2021;9:104773 – 819 .
+[23] Hu T, Zong Y, Lu N, Jiang B. Toward the resilience of UAV swarms with percolation 
+theory under attacks. Reliab Eng Syst Saf 2025;254:110608 .
+[24] Abadal S, Jain A, Guirado R, L ´opez-Alonso J, Alarc ´on E. Computing graph neural 
+networks: A survey from algorithms to accelerators. ACM Comput Surv 2021;54(9): 
+1 – 38 .
+[25] Vincent E, Korki M, Seyedmahmoudian M, Stojcevski A, Mekhilef S. Reinforcement 
+learning-empowered graph convolutional network framework for data integrity 
+attack detection in cyber-physical systems. CSEE J Power Energy Syst 2024;10(2): 
+797 – 806 .
+[26] Mitra S, Chakraborty T, Neupane S, Piplai A, & Mittal S. Use of graph neural 
+networks in aiding defensive cyber operations. 2024 arxiv preprint arxiv; 
+2401.05680.
+[27] Boyaci O, Umunnakwe A, Sahu A, Narimani MR, Ismail M, Davis KR, Serpedin E. 
+Graph neural networks based detection of stealth false data injection attacks in 
+smart grids. IEEE Syst J 2021;16(2):2946 – 57 .
+[28] Wu Z, Pan S, Chen F, Long G, Zhang C, SY Philip. A comprehensive survey on graph 
+neural networks. IEEE Trans Neural Netw Learn Syst 2020;32(1):4 – 24 .
+[29] Zhang B, Mao Z, Liu W, Liu J. Geometric reinforcement learning for path planning 
+of UAVs. J Intell Robot Syst 2015;77:391 – 409 .
+[30] Challita U, Saad W, Bettstetter C. Interference management for cellular-connected 
+UAVs: A deep reinforcement learning approach. IEEE Trans Wirel Commun 2019; 
+18(4):2125 – 40 .
+[31] Liu CH, Chen Z, Tang J, Xu J, Piao C. Energy-efficient UAV control for effective and 
+fair communication coverage: A deep reinforcement learning approach. IEEE J Sel 
+Areas Commun 2018;36(9):2059 – 70 .
+[32] Hu J, Zhang H, Song L, Han Z, Poor HV. Reinforcement learning for a cellular 
+internet of UAVs: protocol design, trajectory control, and resource management. 
+IEEE Wirel Commun 2020;27(1):116 – 23 .
+[33] Zhang Y, Mou Z, Gao F, et al. Hierarchical deep reinforcement learning for 
+backscattering data collection with multiple UAVs. IEEE Internet Things J 2020;8 
+(5):3786 – 800 .
+[34] Qu C, Gai W, Zhong M, Zhang J. A novel reinforcement learning based grey wolf 
+optimizer algorithm for unmanned aerial vehicles (UAVs) path planning. Appl Soft 
+Comput 2020;89:106099 .
+[35] Fan C, Zeng L, Sun Y, Liu YY. Finding key players in complex networks through 
+deep reinforcement learning. Nat Mach Intell 2020;2(6):317 – 24 .
+[36] Yang S, Zhang Y, Lu X, Guo W, Miao H. Multi-agent deep reinforcement learning 
+based decision support model for resilient community post-hazard recovery. Reliab 
+Eng Syst Saf 2024;242:109754 .
+[37] Munikoti S, Agarwal D, Das L, Halappanavar M, Natarajan B. Challenges and 
+opportunities in deep reinforcement learning with graph neural networks: A 
+comprehensive review of algorithms and applications. IEEE Trans Neural Netw 
+Learn Syst 2024;35(11):15051 – 71 .
+[38] Tan Y, Zhang X, Yang K. Research on networked description and modeling methods 
+of armament system-of-systems. J Syst Manage 2012;21(6):781 – 6 .
+[39] Hu T, Liu J, Liu J, Wu S, Luo X. Analysis of cross-domain combat capability based 
+on kill chain. in: proceedings of 2022 10th China conference on command and 
+control. Singapore 2022;949:431 – 42 .
+[40] Cook JL, Ramirez-Marquez JE. Reliability of capacitated mobile ad hoc networks. 
+Proc Inst Mech Eng Part O: J Risk Reliab 2007;221(4):307 – 18 .
+[41] Shannon CE. Communication theory of secrecy systems. Bell System Technical J 
+1949;28(4):656 – 715 .
+[42] MacKay DJ. Information theory, inference and learning algorithms. Cambridge 
+university press 2003;Chapter 11:177-190.
+[43] Xiang S, Yang J. Reliability evaluation and reliability-based optimal design for 
+wireless sensor networks. IEEE Syst J 2019;14(2):1752 – 63 .
+[44] Amponis G, Lagkas T, Sarigiannidis P, Vitsas V, Fouliras P, Wan S. A survey on 
+FANET routing from a cross-layer design perspective. J Syst Archit 2021;120: 
+102281 .
+[45] Li M, Liu RR, Lü L, Hu MB, Xu S, Zhang YC. Percolation on complex networks: 
+theory and application. Phys Rep 2021;907:1 – 68 .
+[46] Gupta L, Jain R, Vaszkun G. Survey of important issues in UAV communication 
+networks. IEEE Commun Surv Tutor 2015;18(2):1123 – 52 .
+[47] Bruneau M, Chang SE, Eguchi RT, Lee GC, et al. A framework to quantitatively 
+assess and enhance the seismic resilience of communities. Earthq Spectra 2003;19: 
+733 – 52 .
+[48] Aleta A, Moreno Y. Multilayer networks in a nutshell. Annu Rev Condens Matter 
+Phys 2019;10:45 – 62 .
+[49] De Domenico M, Sol ´e-Ribalta A, Cozzo E, et al. Mathematical formulation of 
+multilayer networks. Phys Rev X 2013;3(4):041022 .
+[50] Bronstein MM, Bruna J, Cohen T, & Veli ˇckovi ´c P. Geometric deep learning: grids, 
+groups, graphs, geodesics, and gauges. 2021 arxiv preprint arxiv;2104.13478.
+[51] Hu W, Liu B, Gomes J, Zitnik M, Liang P, Pande V, & Leskovec J. Strategies for pre- 
+training graph neural networks. 2019 arxiv preprint arxiv;1905.12265.
+[52] Hao Y, Wang M, Chow JH. Likelihood analysis of cyber data attacks to power 
+systems with Markov decision processes. IEEE Trans Smart Grid 2016;9(4): 
+3191 – 202 .
+[53] Cohen R, & Havlin S. Complex Networks: Structure, Robustness and Function. 
+Cambridge, UK: Cambridge University Press 2010.
+[54] Shakhatreh H, Sawalmeh AH, Al-Fuqaha A, et al. Unmanned aerial vehicles 
+(UAVs): A survey on civil applications and key research challenges. IEEE Access 
+2019;7:48572 – 634 .
+[55] Zeng Y, Zhang R, Lim TJ. Wireless communications with unmanned aerial vehicles: 
+opportunities and challenges. IEEE Commun Mag 2016;54(5):36 – 42 .
+[56] Al-Hourani A, Kandeepan S, Lardner S. Optimal altitude for downlink UAV-assisted 
+terrestrial communications. IEEE Wireless Commun Lett 2014;3(6):569 – 72 .
+Y. Wang et al.                                                                                                                                                                                                                                   Reliability Engineering and System Safety 265 (2026) 111453 
+19 
